@@ -37,7 +37,7 @@ public class Informacion extends MouseAdapter {
 
         ventana.setSize(800, 500);
         ventana.setLayout(new BorderLayout());
-        ventana.setBackground(Color.blue);
+        ventana.setBackground(Color.gray);
         Panel panelTitulo = new Panel();
 
         Panel menu = new Panel(new GridLayout(6, 1, 5, 5));

@@ -26,7 +26,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author katherine
+ * @author kevin and kevin
  */
 public class Devolucion extends MouseAdapter {
 
@@ -53,8 +53,13 @@ public class Devolucion extends MouseAdapter {
 
         menu.add(new Button("Registrar Libros"));
         menu.add(new Button("Registrar Usuario"));
-        menu.add(new Button("Prestamos"));
-        menu.add(new Button("Devoluciones"));
+        Button autor = new Button("Registrar Autor");
+        autor.addMouseListener(new EsquemaRaton(con));
+        menu.add(autor);
+        Button pre = new Button("Prestamos");
+        pre.addMouseListener(new PrestamosInterfaz(con));
+        menu.add(pre);
+
         menu.add(cerrar);
 
         ventana.add(menu, BorderLayout.WEST);
@@ -73,17 +78,12 @@ public class Devolucion extends MouseAdapter {
 
         Panel fila = new Panel();
         Label l1 = new Label("ingrese la cedula");
+        Panel l2 = new Panel(new GridLayout(1, 2, 10, 10));
+
         Button guardar = new Button("Registrar");
         Button cerar = new Button("Cancelar");
 
-        fila.add(l1);
-        fila.add(txtCedula);
-        fila.add(guardar);
-        fila.add(cerar);
-
-        ventana.add(fila, BorderLayout.CENTER);
-
-        cerrar.addMouseListener(new MouseListener() {
+        cerar.addMouseListener(new MouseListener() {
 
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -106,6 +106,15 @@ public class Devolucion extends MouseAdapter {
             public void mouseExited(MouseEvent e) {
             }
         });
+
+        fila.add(l1);
+        fila.add(txtCedula);
+     
+        l2.add(guardar);
+        l2.add(cerar);
+
+        ventana.add(l2, BorderLayout.SOUTH);
+        ventana.add(fila, BorderLayout.CENTER);
 
         guardar.addMouseListener(new MouseListener() {
 

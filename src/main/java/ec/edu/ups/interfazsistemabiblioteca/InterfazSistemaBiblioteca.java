@@ -9,6 +9,8 @@ import ec.edu.ups.interfazsistemabiblioteca.clases.Devolucion;
 import ec.edu.ups.interfazsistemabiblioteca.clases.Devolucion;
 import ec.edu.ups.interfazsistemabiblioteca.clases.EsquemaRaton;
 import ec.edu.ups.interfazsistemabiblioteca.clases.EsquemaRaton;
+import ec.edu.ups.interfazsistemabiblioteca.clases.EsquemaRatonLibros;
+import ec.edu.ups.interfazsistemabiblioteca.clases.EsquemaRatonUser;
 import ec.edu.ups.interfazsistemabiblioteca.clases.Informacion;
 import ec.edu.ups.interfazsistemabiblioteca.clases.Informacion;
 import ec.edu.ups.interfazsistemabiblioteca.clases.PrestamosInterfaz;
@@ -76,10 +78,14 @@ public class InterfazSistemaBiblioteca implements MouseListener{
         
         boton2.addMouseListener(new Informacion(con));
         miPanel2.add(boton2);
-
-        miPanel2.add(new Button("Usuario"));
+        Button b3 = new Button("Usuario");
+        b3.addMouseListener(new EsquemaRatonUser(con));
+        miPanel2.add(b3);
+        
         miPanel2.add(new Button("Informacion Usuario"));
-        miPanel2.add(new Button("Libro"));
+        Button b5 = new Button("Libro");
+        b5.addMouseListener(new EsquemaRatonLibros(con));
+        miPanel2.add(b5);
         miPanel2.add(new Button("Informacion Libro"));
         Panel mipanel7 = new Panel();
         mipanel7.setLayout(new GridLayout(500,500));

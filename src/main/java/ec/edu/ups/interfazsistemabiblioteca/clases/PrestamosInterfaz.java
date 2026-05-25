@@ -48,20 +48,27 @@ public class PrestamosInterfaz extends MouseAdapter {
 
         ventana.setSize(700, 500);
         ventana.setLayout(new BorderLayout());
-        ventana.setBackground(Color.WHITE);
+        ventana.setBackground(Color.gray);
+        
 
         Panel menu = new Panel(new GridLayout(6, 1, 5, 5));
         menu.setBackground(Color.LIGHT_GRAY);
-
-        Button cerrar = new Button("Cerrar");
-
-        menu.add(new Button("Registrar Libros"));
-        menu.add(new Button("Registrar Usuario"));
+        
+        Button re = new Button("Registrar Libros");
+        re.setBackground(Color.DARK_GRAY);
+        menu.add(re);
+        Button res = new Button("Registrar Usuario");
+        res.setBackground(Color.DARK_GRAY);
+        menu.add(res);
         Button registrar = new Button("Registrar Autor");
         registrar.addMouseListener(new EsquemaRaton(con));
+        registrar.setBackground(Color.DARK_GRAY);
         menu.add(registrar);
         Button devol = new Button("Devoluciones de Libros");
         devol.addMouseListener(new Devolucion(con));
+        devol.setBackground(Color.DARK_GRAY);
+        Button cerrar = new Button("Cerrar");
+        cerrar.setBackground(Color.DARK_GRAY);
         menu.add(devol);
         menu.add(cerrar);
 

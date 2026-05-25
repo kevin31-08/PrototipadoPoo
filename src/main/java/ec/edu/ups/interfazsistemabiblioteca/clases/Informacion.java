@@ -51,10 +51,12 @@ public class Informacion extends MouseAdapter {
         menu.add(b3);
         Button b4 = new Button("Registro de Prestamo");
         b4.setBackground(Color.LIGHT_GRAY);
+        b4.addMouseListener(new PrestamosInterfaz(con));
         menu.add(b4);
 
         Button b5 = new Button("Devoluciones de libros");
         b5.setBackground(Color.LIGHT_GRAY);
+        b5.addMouseListener(new Devolucion(con));
         menu.add(b5);
 
         Button c3 = new Button("Cerrar");

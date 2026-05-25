@@ -59,6 +59,7 @@ public class EsquemaRaton implements MouseListener {
 
         Button b3 = new Button("Registrar Usuario");
         b3.setBackground(Color.DARK_GRAY);
+        
         menu.add(b3);
         Button b4 = new Button("Registro de Prestamo");
         b4.setBackground(Color.DARK_GRAY);

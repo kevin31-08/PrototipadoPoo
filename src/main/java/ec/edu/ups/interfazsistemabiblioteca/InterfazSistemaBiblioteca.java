@@ -4,9 +4,14 @@
 package ec.edu.ups.interfazsistemabiblioteca;
 
 import ec.edu.ups.interfazsistemabiblioteca.clases.Controllers;
+import ec.edu.ups.interfazsistemabiblioteca.clases.Controllers;
+import ec.edu.ups.interfazsistemabiblioteca.clases.Devolucion;
 import ec.edu.ups.interfazsistemabiblioteca.clases.Devolucion;
 import ec.edu.ups.interfazsistemabiblioteca.clases.EsquemaRaton;
+import ec.edu.ups.interfazsistemabiblioteca.clases.EsquemaRaton;
 import ec.edu.ups.interfazsistemabiblioteca.clases.Informacion;
+import ec.edu.ups.interfazsistemabiblioteca.clases.Informacion;
+import ec.edu.ups.interfazsistemabiblioteca.clases.PrestamosInterfaz;
 import ec.edu.ups.interfazsistemabiblioteca.clases.PrestamosInterfaz;
 import java.awt.BorderLayout;
 import java.awt.Button;
@@ -19,14 +24,19 @@ import java.awt.GridLayout;
 import java.awt.Label;
 import java.awt.Panel;
 import java.awt.Point;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 
 /**
  *
  * @author katherine
  */
-public class InterfazSistemaBiblioteca {
+public class InterfazSistemaBiblioteca implements MouseListener{
 
-    public static void main(String[] args) {
+    
+
+    @Override
+    public void mouseClicked(MouseEvent e) {
         Controllers con = new Controllers();
         Frame miVentana = new Frame();
         miVentana.setSize(500, 200);
@@ -72,7 +82,7 @@ public class InterfazSistemaBiblioteca {
         miPanel2.add(new Button("Libro"));
         miPanel2.add(new Button("Informacion Libro"));
         Panel mipanel7 = new Panel();
-        mipanel7.setLayout(new GridLayout(300,500));
+        mipanel7.setLayout(new GridLayout(500,500));
         mipanel7.setPreferredSize(new Dimension(300,500));
         Button b7 = new Button("Prestamo");
         b7.addMouseListener(new PrestamosInterfaz(con));
@@ -86,7 +96,26 @@ public class InterfazSistemaBiblioteca {
 
         miVentana.add(miPanel, BorderLayout.NORTH);
         miVentana.add(c, BorderLayout.CENTER);
+    }
 
+    @Override
+    public void mousePressed(MouseEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public void mouseReleased(MouseEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public void mouseEntered(MouseEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public void mouseExited(MouseEvent e) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
 }

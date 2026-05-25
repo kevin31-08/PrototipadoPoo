@@ -57,8 +57,12 @@ public class PrestamosInterfaz extends MouseAdapter {
 
         menu.add(new Button("Registrar Libros"));
         menu.add(new Button("Registrar Usuario"));
-        menu.add(new Button("Prestamos"));
-        menu.add(new Button("Devoluciones"));
+        Button registrar = new Button("Registrar Autor");
+        registrar.addMouseListener(new EsquemaRaton(con));
+        menu.add(registrar);
+        Button devol = new Button("Devoluciones de Libros");
+        devol.addMouseListener(new Devolucion(con));
+        menu.add(devol);
         menu.add(cerrar);
 
         ventana.add(menu, BorderLayout.WEST);

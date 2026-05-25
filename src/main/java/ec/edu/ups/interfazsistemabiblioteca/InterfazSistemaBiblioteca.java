@@ -13,6 +13,8 @@ import ec.edu.ups.interfazsistemabiblioteca.clases.EsquemaRatonLibros;
 import ec.edu.ups.interfazsistemabiblioteca.clases.EsquemaRatonUser;
 import ec.edu.ups.interfazsistemabiblioteca.clases.Informacion;
 import ec.edu.ups.interfazsistemabiblioteca.clases.Informacion;
+import ec.edu.ups.interfazsistemabiblioteca.clases.InformacionL;
+import ec.edu.ups.interfazsistemabiblioteca.clases.InformacionU;
 import ec.edu.ups.interfazsistemabiblioteca.clases.PrestamosInterfaz;
 import ec.edu.ups.interfazsistemabiblioteca.clases.PrestamosInterfaz;
 import java.awt.BorderLayout;
@@ -69,6 +71,7 @@ public class InterfazSistemaBiblioteca implements MouseListener{
         Button boton1 = new Button("Autor");
 
         boton1.addMouseListener(new EsquemaRaton(con));
+        boton1.setBackground(Color.DARK_GRAY);
 
         miPanel2.add(boton1);
         Panel mipanel3 = new Panel();
@@ -78,30 +81,74 @@ public class InterfazSistemaBiblioteca implements MouseListener{
         
         boton2.addMouseListener(new Informacion(con));
         miPanel2.add(boton2);
+        boton2.setBackground(Color.DARK_GRAY);
         Button b3 = new Button("Usuario");
         b3.addMouseListener(new EsquemaRatonUser(con));
+        b3.setBackground(Color.DARK_GRAY);
         miPanel2.add(b3);
+        Button b4 = new Button("Informacion Usuario");
+        b4.addMouseListener(new InformacionU(con));
+        b4.setBackground(Color.DARK_GRAY);
         
-        miPanel2.add(new Button("Informacion Usuario"));
+        miPanel2.add(b4);
         Button b5 = new Button("Libro");
+        b5.setBackground(Color.DARK_GRAY);
         b5.addMouseListener(new EsquemaRatonLibros(con));
+        b5.setBackground(Color.DARK_GRAY);
         miPanel2.add(b5);
-        miPanel2.add(new Button("Informacion Libro"));
+        Button b6 = new Button("Informacion Libro");
+        b6.setBackground(Color.DARK_GRAY);
+        b6.addMouseListener(new InformacionL(con));
+        b6.setBackground(Color.DARK_GRAY);
+        miPanel2.add(b6);
         Panel mipanel7 = new Panel();
         mipanel7.setLayout(new GridLayout(500,500));
         mipanel7.setPreferredSize(new Dimension(300,500));
         Button b7 = new Button("Prestamo");
+        b7.setBackground(Color.DARK_GRAY);
         b7.addMouseListener(new PrestamosInterfaz(con));
         miPanel2.add(b7);
         Button b8 = new Button("Devoluciones");
+        b8.setBackground(Color.DARK_GRAY);
         b8.addMouseListener(new Devolucion(con));
         miPanel2.add(b8);
+        Panel panel1 = new Panel(new FlowLayout());
+        Button cancelar = new Button("Regresar");
+        panel1.add(cancelar);
+        
+        cancelar.addMouseListener(new MouseListener(){
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                miVentana.dispose();
+            }
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+                throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+                throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            }
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            }
+            
+        });
         
         Panel c = new Panel(new FlowLayout(FlowLayout.CENTER, 20, 20));
         c.add(miPanel2);
-
+        miVentana.add(panel1,BorderLayout.SOUTH);
         miVentana.add(miPanel, BorderLayout.NORTH);
-        miVentana.add(c, BorderLayout.CENTER);
+        miVentana.add(c, BorderLayout.WEST);
     }
 
     @Override

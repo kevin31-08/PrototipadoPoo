@@ -36,6 +36,11 @@ public class Devolucion extends MouseAdapter {
         this.con = con;
     }
     TextField txtCedula = new TextField();
+    TextField txtISBN = new TextField();
+
+    TextField txtDia = new TextField();
+    TextField txtMes = new TextField();
+    TextField txtAño = new TextField();
 
     @Override
     public void mouseClicked(MouseEvent evento) {
@@ -44,15 +49,46 @@ public class Devolucion extends MouseAdapter {
 
         ventana.setSize(700, 500);
         ventana.setLayout(new BorderLayout());
-        ventana.setBackground(Color.WHITE);
+        ventana.setBackground(Color.gray);
 
         Panel menu = new Panel(new GridLayout(6, 1, 5, 5));
         menu.setBackground(Color.LIGHT_GRAY);
-
+        
         Button cerrar = new Button("Cerrar");
+        
+        cerrar.addMouseListener(new MouseListener(){
+            @Override
+            public void mouseClicked(MouseEvent e) {
+             ventana.dispose();
+            }
 
-        menu.add(new Button("Registrar Libros"));
-        menu.add(new Button("Registrar Usuario"));
+            @Override
+            public void mousePressed(MouseEvent e) {
+                throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+                throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            }
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            }
+            
+        });
+        Button b1 = new Button("Registrar Libros");
+        b1.addMouseListener(new EsquemaRatonLibros(con));
+        menu.add(b1);
+        Button b2 = new Button("Registrar Usuario");
+        b2.addMouseListener(new EsquemaRatonUser(con));
+        menu.add(b2);
         Button autor = new Button("Registrar Autor");
         autor.addMouseListener(new EsquemaRaton(con));
         menu.add(autor);
@@ -74,10 +110,22 @@ public class Devolucion extends MouseAdapter {
         ventana.add(panelTitulo, BorderLayout.NORTH);
 
         Panel panelForm = new Panel();
-        panelForm.setLayout(new GridLayout(6, 1, 10, 10));
+        panelForm.setLayout(new GridLayout(2, 1, 10, 10));
 
-        Panel fila = new Panel();
-        Label l1 = new Label("ingrese la cedula");
+        Panel fila = new Panel(new GridLayout(2,1));
+        Label l1 = new Label("Ingrese la cedula");
+        Label l3 = new Label("Ingrese el ISBN del libro");
+        Label l4 = new Label("Fecha de devolucion");
+        Panel fechaPanel = new Panel();
+        fechaPanel.add(txtDia);
+        fechaPanel.add(new Label("/"));
+
+        fechaPanel.add(txtMes);
+        fechaPanel.add(new Label("/"));
+
+        fechaPanel.add(txtAño);
+        
+        
         Panel l2 = new Panel(new GridLayout(1, 2, 10, 10));
 
         Button guardar = new Button("Registrar");
@@ -109,6 +157,10 @@ public class Devolucion extends MouseAdapter {
 
         fila.add(l1);
         fila.add(txtCedula);
+        fila.add(l3);
+        fila.add(txtISBN);
+        fila.add(l4);
+        fila.add(fechaPanel);
      
         l2.add(guardar);
         l2.add(cerar);

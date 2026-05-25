@@ -16,6 +16,7 @@ import java.util.List;
  * @author katherine
  */
 public class Controllers {
+    
 
     private ArrayList<Autor> autores = new ArrayList<>();
     private List<Prestamo> prestamos = new ArrayList<>();
@@ -23,6 +24,9 @@ public class Controllers {
     public ArrayList<Autor> getAutores() {
         return autores;
     }
+    
+
+    
 
     public void setAutores(ArrayList<Autor> autores) {
         this.autores = autores;
@@ -54,26 +58,49 @@ public class Controllers {
             int mes2,
             int anio2,
             Bibliotecario bibliotecario,
+            Usuario usuario,
             List<Libro> libros) {
 
-        Date fechaSalida = new Date(anio- 1900,mes-1,dia);
-        Date fechaLimite = new Date(anio-1900,mes-1,dia);
+        Date fechaSalida = new Date(anio - 1900, mes - 1, dia);
+        Date fechaLimite = new Date(anio - 1900, mes - 1, dia);
 
-            Prestamo prestamo = new Prestamo(
-                    fechaSalida,
-                    null,
-                    fechaLimite,
-                    bibliotecario,
-                    null,
-                    libros
-            );
+        Prestamo prestamo = new Prestamo(
+                fechaSalida,
+                null,
+                fechaLimite,
+                bibliotecario,
+                usuario,
+                libros
+        );
 
-            prestamos.add(prestamo);
+        prestamos.add(prestamo);
 
-            System.out.println("Préstamo guardado");
+        System.out.println("Préstamo guardado");
 
-            return prestamo;
+        return prestamo;
 
-        
     }
+
+    public boolean registrarDevolucion(Prestamo prestamo) {
+        if (prestamo == null) {
+                System.out.println("Prestamo no existe");
+                return false;
+            }
+        prestamo.setFechaDevolucion(new Date());
+        for(Libro libro : prestamo.getLibros()){
+            libro.setDisponible(true);
+        }
+        System.out.println("Devolucion registrada");
+        return true;
+
+    }
+
+    public Prestamo buscarPrestamo(String cedulaUsuario) {
+        for (Prestamo prestamo : prestamos) {
+            if (prestamo.getUsuario().getCedula().equals(cedulaUsuario))
+            return prestamo;
+        }
+        return null;
+    }
+
 }

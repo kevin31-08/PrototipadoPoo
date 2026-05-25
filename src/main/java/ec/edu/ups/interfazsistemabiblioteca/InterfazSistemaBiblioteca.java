@@ -4,6 +4,7 @@
 package ec.edu.ups.interfazsistemabiblioteca;
 
 import ec.edu.ups.interfazsistemabiblioteca.clases.Controllers;
+import ec.edu.ups.interfazsistemabiblioteca.clases.Devolucion;
 import ec.edu.ups.interfazsistemabiblioteca.clases.EsquemaRaton;
 import ec.edu.ups.interfazsistemabiblioteca.clases.Informacion;
 import ec.edu.ups.interfazsistemabiblioteca.clases.PrestamosInterfaz;
@@ -74,9 +75,12 @@ public class InterfazSistemaBiblioteca {
         mipanel7.setLayout(new GridLayout(300,500));
         mipanel7.setPreferredSize(new Dimension(300,500));
         Button b7 = new Button("Prestamo");
-        b7.addMouseListener(new PrestamosInterfaz());
+        b7.addMouseListener(new PrestamosInterfaz(con));
         miPanel2.add(b7);
-        miPanel2.add(new Button("Devoluciones"));
+        Button b8 = new Button("Devoluciones");
+        b8.addMouseListener(new Devolucion(con));
+        miPanel2.add(b8);
+        
         Panel c = new Panel(new FlowLayout(FlowLayout.CENTER, 20, 20));
         c.add(miPanel2);
 

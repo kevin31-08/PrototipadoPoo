@@ -86,13 +86,7 @@ public class Libro {
     public void setAutor(Autor autor) {
         this.autor = autor;
     }
-    public boolean estaDisponible(){
-        return disponible;
-    }
-    
-    public void noEstaDisponible(boolean disponible){
-        this.disponible = disponible;
-    }
+  
 
     @Override
     public String toString() {

@@ -12,6 +12,9 @@ public class Usuario extends Persona {
     private String correoElectronico;
     private String direccion;
 
+    public Usuario() {
+    }
+
     // composicion entre usuario y prestamo
     private List<Prestamo> prestamos;
 

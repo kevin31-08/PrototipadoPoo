@@ -15,6 +15,7 @@ import java.awt.Panel;
 import java.awt.TextField;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -23,12 +24,14 @@ import java.awt.event.MouseListener;
 public class EsquemaRaton implements MouseListener {
 
     private Controllers con;
+
+    public EsquemaRaton(Controllers con) {
+        this.con = con;
+    }
+
     TextField txtDia = new TextField(2);
     TextField txtMes = new TextField(2);
     TextField txtAño = new TextField(4);
-    public EsquemaRaton(Controllers con) {
-    this.con = con;
-}
 
     @Override
     public void mouseClicked(MouseEvent e) {
@@ -217,9 +220,7 @@ public class EsquemaRaton implements MouseListener {
                                 txtBibliografia.getText()
                         );
 
-                System.out.println(
-                        "Guardado: "
-                        + autor.getNombre());
+               JOptionPane.showMessageDialog(null, "Autor registrado");
 
                 ventana.dispose();
             }
@@ -246,8 +247,7 @@ public class EsquemaRaton implements MouseListener {
 
     public void mousePressed(
             MouseEvent e) {
-        
-      
+
     }
 
     public void mouseReleased(

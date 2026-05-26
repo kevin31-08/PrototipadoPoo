@@ -10,6 +10,7 @@ ec\edu\ups\interfazsistemabiblioteca\clases\EsquemaRaton.class
 ec\edu\ups\interfazsistemabiblioteca\clases\InformacionL$2.class
 ec\edu\ups\interfazsistemabiblioteca\clases\EsquemaRatonLibros.class
 ec\edu\ups\interfazsistemabiblioteca\clases\Controllers.class
+ec\edu\ups\interfazsistemabiblioteca\clases\PrestamosInterfaz$3.class
 ec\edu\ups\interfazsistemabiblioteca\clases\InformacionU$2.class
 ec\edu\ups\interfazsistemabiblioteca\clases\PrestamosInterfaz.class
 ec\edu\ups\interfazsistemabiblioteca\clases\Bibliotecario.class
